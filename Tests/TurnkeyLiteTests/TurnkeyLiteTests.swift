@@ -132,6 +132,11 @@ final class TurnkeyLiteTests: XCTestCase {
         XCTAssertTrue(TurnkeySession(organizationId: "o", expiresAt: Date(), key: .init()).isExpired)
     }
 
+    func testLegalNotice() {
+        XCTAssertTrue(TurnkeyLite.legalNotice.contains("Copyright 2023 Turnkey"))
+        XCTAssertTrue(TurnkeyLite.legalNotice.contains("Apache License"))
+    }
+
     func testUrls() {
         let t = TurnkeyLite(authProxyConfigId: "x")
         XCTAssertEqual(t.authProxyURL.appendingPathComponent("/v1/otp_init_v2").absoluteString, "https://authproxy.turnkey.com/v1/otp_init_v2")

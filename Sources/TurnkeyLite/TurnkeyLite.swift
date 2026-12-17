@@ -128,6 +128,12 @@ public struct TurnkeyLite: Sendable {
 
     public func clearSession(_ s: TurnkeySession) { s.clear() }
 
+    /// NOTICE (tkhq/sdk attribution, files ported) and the Apache-2.0 text, for the app's licences screen.
+    public static var legalNotice: String {
+        Bundle.module.url(forResource: "NOTICE-and-LICENSE", withExtension: "txt")
+            .flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
+    }
+
     /// The key/public key check: a 32-byte ed25519 seed whose public key is `publicKeyHex`.
     public static func seed(_ seed: Data, matches publicKeyHex: String) -> Bool {
         guard seed.count == 32, let k = try? Curve25519.Signing.PrivateKey(rawRepresentation: seed) else { return false }

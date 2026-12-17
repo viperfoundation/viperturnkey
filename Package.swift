@@ -9,7 +9,7 @@ let package = Package(
     platforms: [.iOS(.v17), .macOS(.v14)],
     products: [.library(name: "TurnkeyLite", targets: ["TurnkeyLite"])],
     targets: [
-        .target(name: "TurnkeyLite"),
+        .target(name: "TurnkeyLite", resources: [.copy("Resources/NOTICE-and-LICENSE.txt")]),
         .testTarget(name: "TurnkeyLiteTests", dependencies: ["TurnkeyLite"]),
     ]
 )
