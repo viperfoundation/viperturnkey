@@ -1,0 +1,28 @@
+viperturnkey (TurnkeyLite)
+Copyright 2026 viperfoundation
+
+This product contains code ported to Swift from the Turnkey TypeScript SDK,
+https://github.com/tkhq/sdk, licensed under the Apache License, Version 2.0.
+Copyright 2023 Turnkey.
+
+Ported from tag @turnkey/core@2.15.0, commit b460d84571ea6fd135d9f5061f608824e14655cb
+(packages at that commit: @turnkey/crypto 2.14.0). The Swift files are modified
+ports, not copies; each names its sources in its header:
+
+  packages/api-key-stamper/src/index.ts           -> Sources/TurnkeyLite/Stamper.swift
+  packages/crypto/src/constants.ts                -> Sources/TurnkeyLite/EnclaveBundle.swift
+  packages/crypto/src/turnkey.ts                  -> Sources/TurnkeyLite/EnclaveBundle.swift
+      (decryptExportBundle, verifyEnclaveSignature, encryptOtpCodeToBundle)
+  packages/crypto/src/crypto.ts                   -> Sources/TurnkeyLite/EnclaveBundle.swift
+      (hpkeDecrypt, hpkeEncrypt, formatHpkeBuf; done with CryptoKit HPKE)
+  packages/core/src/__generated__/sdk-client-base.ts -> Sources/TurnkeyLite/TurnkeyLite.swift
+      (request, activity, authProxyRequest, proxy* and the activities we call)
+  packages/core/src/__clients__/core.ts           -> Sources/TurnkeyLite/TurnkeyLite.swift
+      (initOtp, verifyOtp, loginWithOtp, signUpWithOtp, completeOtp)
+  packages/core/src/utils.ts                      -> Sources/TurnkeyLite/TurnkeyLite.swift
+      (decodeVerificationToken, getClientSignatureMessageForLogin/Signup, buildSignUpBody)
+
+Test vectors in Tests/TurnkeyLiteTests come from:
+  packages/crypto/src/__tests__/crypto-test.ts    (export bundle and its key)
+  packages/api-key-stamper/src/__fixtures__/      (API key pair)
+  packages/api-key-stamper/src/__tests__/stamp-test.ts (stamp format)
