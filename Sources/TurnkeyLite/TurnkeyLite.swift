@@ -18,6 +18,7 @@ import Foundation
 public struct OtpChallenge: Sendable, Codable, Equatable {
     public let otpId: String
     public let targetBundle: String
+    public init(otpId: String, targetBundle: String) { (self.otpId, self.targetBundle) = (otpId, targetBundle) }
 }
 
 public struct WalletAccount: Sendable, Equatable {
